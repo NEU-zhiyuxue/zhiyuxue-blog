@@ -4,7 +4,7 @@ The live site is [zhangjingliang.com](https://zhangjingliang.com).
 
 This is the knowledge-base blog I use myself. Visitors can read public notes, search, and leave comments. Writing, folders, mail, and moderation stay behind the login. Article URLs use short random IDs, so renaming a note does not break the link.
 
-The Android client is not in this repository. It lives at [NEU-zhiyuxue/zhiyuxue-android](https://github.com/NEU-zhiyuxue/zhiyuxue-android).
+The Android client is not in this repository. It lives at [NEU-zhiyuxue/zhiyuxue-android](https://github.com/NEU-zhiyuxue/zhiyuxue-android). This repository is [NEU-zhiyuxue/zhiyuxue-blog](https://github.com/NEU-zhiyuxue/zhiyuxue-blog).
 
 English | [中文](./README.md)
 

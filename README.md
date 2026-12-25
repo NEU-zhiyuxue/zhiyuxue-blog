@@ -4,7 +4,7 @@
 
 这是我自己在用的知识库博客。外面的人可以翻公开文章、搜内容、留评论；登录之后才进后台写稿、改目录、看评论和邮件。文章地址用的是随机短 ID，改标题不会把链接改掉。
 
-Android 客户端不放在这个仓库里，单独在 [NEU-zhiyuxue/zhiyuxue-android](https://github.com/NEU-zhiyuxue/zhiyuxue-android)。
+Android 客户端不放在这个仓库里，单独在 [NEU-zhiyuxue/zhiyuxue-android](https://github.com/NEU-zhiyuxue/zhiyuxue-android)。这个仓库自己的地址是 [NEU-zhiyuxue/zhiyuxue-blog](https://github.com/NEU-zhiyuxue/zhiyuxue-blog)。
 
 ## 怎么跑
 
