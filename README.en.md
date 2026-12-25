@@ -1,18 +1,56 @@
 # Zhi Yu Xue
 
-The site is [zhangjingliang.com](https://zhangjingliang.com).
-
-The first page is a list of knowledge bases. Public notes can be read, searched, and commented on without an account. The focus page shows my own study time. Writing, folders, comments, and the site mailbox are behind the login. Deleted notes wait in the recycle bin.
-
-While reading, demo mode can mark the page with a loupe and a pen. Renaming a note does not break the old link, because the address is a short ID.
-
-The phone app is a separate repository: [NEU-zhiyuxue/zhiyuxue-android](https://github.com/NEU-zhiyuxue/zhiyuxue-android). This repository is [NEU-zhiyuxue/zhiyuxue-blog](https://github.com/NEU-zhiyuxue/zhiyuxue-blog).
+Zhi Yu Xue is a knowledge-base blog. Live site: <https://zhangjingliang.com>
 
 [中文](./README.md)
 
-## Run it locally
+The Android client is maintained separately at [NEU-zhiyuxue/zhiyuxue-android](https://github.com/NEU-zhiyuxue/zhiyuxue-android).
 
-I work on Windows. The server needs JDK 21 and Maven. Frontend changes also need Node.js.
+## Screenshots
+
+The screenshots below are taken from the live site.
+
+### Home
+
+![Home](./docs/images/home.png)
+
+### Knowledge base
+
+![Knowledge base](./docs/images/knowledge-base.png)
+
+### Document
+
+![Document](./docs/images/document.png)
+
+### Search
+
+![Search](./docs/images/search.png)
+
+### Focus stats
+
+![Focus stats](./docs/images/focus.png)
+
+## Demo
+
+Chinese introduction video: [docs/zhiyuxue-intro.mp4](./docs/zhiyuxue-intro.mp4)
+
+## Features
+
+- Articles are organized by knowledge base and can be read without an account
+- Search covers titles and body text; visitors can leave comments
+- Document URLs use short IDs, so renaming a note does not break the link
+- The focus page publishes study-time statistics
+- After login, the admin area manages knowledge bases, documents, comments, mail, and the recycle bin
+
+## Requirements
+
+- JDK 21
+- Maven
+- Node.js, only when changing the frontend
+
+The project is developed on Windows. The server listens on port `8090` by default.
+
+## Run locally
 
 ```powershell
 cd server
@@ -20,9 +58,9 @@ mvn -DskipTests package
 java -jar target\tech-blog-server-1.0.0.jar
 ```
 
-Then open `http://127.0.0.1:8090/`.
+Then open <http://127.0.0.1:8090/>.
 
-To edit pages only:
+Frontend development:
 
 ```powershell
 cd web
@@ -30,11 +68,20 @@ npm install
 npm run dev
 ```
 
-That page is `http://127.0.0.1:5178/`, and API calls go to 8090.
+The dev server is <http://127.0.0.1:5178/> and proxies API requests to `8090`.
 
-Default account values are in `deploy/.env.example`. Change the password and `BLOG_JWT_SECRET` before deploying. Do not commit a real `.env`.
+Default settings are in `deploy/.env.example`. Change the admin password and `BLOG_JWT_SECRET` before deployment, and do not commit a real `.env` file.
 
-The server is in `server/`, the pages are in `web/`, and the pack script is in `deploy/`. On Windows, `powershell -File deploy\pack.ps1` writes the result to `deploy\dist\`.
+## Layout
+
+```text
+server/    Server, also serving the built frontend
+web/       Public site and admin pages
+deploy/    Pack and deploy scripts
+docs/      README screenshots
+```
+
+On Windows, `powershell -File deploy\pack.ps1` writes the output to `deploy\dist\`.
 
 ## License
 
