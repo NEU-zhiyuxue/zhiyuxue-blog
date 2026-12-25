@@ -1,7 +1,7 @@
 <template>
   <div class="ip-watermark" aria-hidden="true">
-    <div>当前IP {{ formatLine(publicIp, publicRegion) }}</div>
-    <div>实际IP {{ formatLine(webrtcIp, webrtcRegion) }}</div>
+    <div>当前 {{ formatRegion(publicIp, publicRegion) }}</div>
+    <div>实际 {{ formatRegion(webrtcIp, webrtcRegion) }}</div>
   </div>
 </template>
 
@@ -15,9 +15,11 @@ const webrtcRegion = ref('')
 const regionCache = Object.create(null)
 let pc = null
 
-function formatLine(ip, region) {
+function formatRegion(ip, region) {
   if (!ip) return '…'
-  return region ? `${ip} · ${region}` : ip
+  if (region) return region
+  if (ip === '不可用') return '不可用'
+  return '…'
 }
 
 function isPrivateIp(ip) {
