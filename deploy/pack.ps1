@@ -47,5 +47,6 @@ $envFile = Join-Path $Root ".env"
 if (-not (Test-Path $envFile)) { $envFile = Join-Path $Root "deploy\.env.example" }
 Copy-Item $envFile (Join-Path $Dist ".env")
 Copy-Item (Join-Path $Root "deploy\start.sh") $Dist
+Copy-Item (Join-Path $Root "deploy\gen-logs.sh") $Dist
 Write-Host "OK -> $Dist"
 Get-ChildItem $Dist

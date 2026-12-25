@@ -38,9 +38,11 @@
         v-for="h in outline"
         :key="h.id"
         :class="['l' + h.level, { current: h.id === activeId }]"
+        :title="h.text"
         :href="'#' + h.id"
         @click.prevent="jump(h.id)"
-      >{{ h.text }}</a>
+        v-html="h.html != null ? h.html : escapeHtml(h.text || '')"
+      ></a>
       <div v-if="!outline.length" class="muted">无标题</div>
     </aside>
   </div>
@@ -50,7 +52,7 @@
 import { inject, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { api } from '../api'
-import { buildOutline, formatTime } from '../util'
+import { buildOutline, escapeHtml, formatTime } from '../util'
 import { paintCodeBlocks } from '../editor/highlight'
 import { paintMath } from '../editor/math'
 

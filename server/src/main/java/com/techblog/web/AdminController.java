@@ -3,13 +3,22 @@ package com.techblog.web;
 import com.techblog.service.AuthService;
 import com.techblog.service.CommentService;
 import com.techblog.service.DocumentService;
+import com.techblog.service.CourseScheduleService;
+import com.techblog.service.FocusSessionService;
 import com.techblog.service.KbShareService;
 import com.techblog.service.KnowledgeBaseService;
+import com.techblog.service.MailService;
+import com.techblog.service.ScheduleItemService;
 import com.techblog.service.UploadService;
 import com.techblog.web.dto.CommentRequest;
+import com.techblog.web.dto.CourseScheduleRequest;
 import com.techblog.web.dto.DocRequest;
+import com.techblog.web.dto.FocusSessionRequest;
 import com.techblog.web.dto.KbRequest;
 import com.techblog.web.dto.LoginRequest;
+import com.techblog.web.dto.MailAccountRequest;
+import com.techblog.web.dto.MailSendRequest;
+import com.techblog.web.dto.ScheduleItemRequest;
 import com.techblog.web.dto.ShareRequest;
 import jakarta.validation.Valid;
 import org.springframework.http.MediaType;
@@ -38,6 +47,10 @@ public class AdminController {
     private final CommentService commentService;
     private final UploadService uploadService;
     private final KbShareService shareService;
+    private final MailService mailService;
+    private final FocusSessionService focusSessionService;
+    private final ScheduleItemService scheduleItemService;
+    private final CourseScheduleService courseScheduleService;
 
     public AdminController(
             AuthService authService,
@@ -45,7 +58,11 @@ public class AdminController {
             DocumentService documentService,
             CommentService commentService,
             UploadService uploadService,
-            KbShareService shareService
+            KbShareService shareService,
+            MailService mailService,
+            FocusSessionService focusSessionService,
+            ScheduleItemService scheduleItemService,
+            CourseScheduleService courseScheduleService
     ) {
         this.authService = authService;
         this.kbService = kbService;
@@ -53,6 +70,10 @@ public class AdminController {
         this.commentService = commentService;
         this.uploadService = uploadService;
         this.shareService = shareService;
+        this.mailService = mailService;
+        this.focusSessionService = focusSessionService;
+        this.scheduleItemService = scheduleItemService;
+        this.courseScheduleService = courseScheduleService;
     }
 
     @PostMapping("/login")
@@ -68,6 +89,11 @@ public class AdminController {
                 "accountSlug", u.getAccountSlug(),
                 "displayName", u.getDisplayName()
         ));
+    }
+
+    @GetMapping("/stats")
+    public Mono<Map<String, Object>> stats() {
+        return kbService.adminStats();
     }
 
     @GetMapping("/knowledge-bases")
@@ -177,5 +203,117 @@ public class AdminController {
     @PostMapping(value = "/upload", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public Mono<Map<String, Object>> upload(@RequestPart("file") FilePart file) {
         return uploadService.upload(file).map(item -> Map.of("ok", true, "item", item));
+    }
+
+    @GetMapping("/mail/status")
+    public Mono<Map<String, Object>> mailStatus() {
+        return mailService.status();
+    }
+
+    @PostMapping("/mail/account")
+    public Mono<Map<String, Object>> mailAccount(@RequestBody MailAccountRequest req) {
+        return mailService.saveAccount(req.user(), req.password());
+    }
+
+    @GetMapping("/mail/unread")
+    public Mono<Map<String, Object>> mailUnread() {
+        return mailService.unreadCount();
+    }
+
+    @GetMapping("/mail/folders")
+    public Mono<Map<String, Object>> mailFolders() {
+        return mailService.listFolders();
+    }
+
+    @GetMapping("/mail/messages")
+    public Mono<Map<String, Object>> mailMessages(
+            @RequestParam(defaultValue = "INBOX") String folder,
+            @RequestParam(defaultValue = "40") int limit
+    ) {
+        return mailService.listMessages(folder, limit);
+    }
+
+    @GetMapping("/mail/messages/{uid}")
+    public Mono<Map<String, Object>> mailRead(
+            @PathVariable long uid,
+            @RequestParam(defaultValue = "INBOX") String folder
+    ) {
+        return mailService.readMessage(folder, uid);
+    }
+
+    @PostMapping("/mail/send")
+    public Mono<Map<String, Object>> mailSend(@Valid @RequestBody MailSendRequest req) {
+        return mailService.send(req);
+    }
+
+    @GetMapping("/search")
+    public Mono<Map<String, Object>> search(
+            Authentication auth,
+            @RequestParam String q,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size
+    ) {
+        return authService.requireUser(auth.getName())
+                .flatMap(u -> documentService.search(q, page, size, true));
+    }
+
+    @GetMapping("/focus-sessions")
+    public Mono<Map<String, Object>> listFocus(Authentication auth) {
+        return authService.requireUser(auth.getName())
+                .flatMap(u -> focusSessionService.listForUser(u.getId()));
+    }
+
+    @PostMapping("/focus-sessions")
+    public Mono<Map<String, Object>> createFocus(Authentication auth, @Valid @RequestBody FocusSessionRequest req) {
+        return authService.requireUser(auth.getName())
+                .flatMap(u -> focusSessionService.create(u, req))
+                .map(item -> Map.of("ok", true, "item", focusSessionService.toMap(item)));
+    }
+
+    @GetMapping("/todos")
+    public Mono<Map<String, Object>> listTodos(Authentication auth) {
+        return authService.requireUser(auth.getName())
+                .flatMap(u -> scheduleItemService.listForUser(u.getId()));
+    }
+
+    @PostMapping("/todos")
+    public Mono<Map<String, Object>> createTodo(Authentication auth, @Valid @RequestBody ScheduleItemRequest req) {
+        return authService.requireUser(auth.getName())
+                .flatMap(u -> scheduleItemService.create(u, req))
+                .map(item -> Map.of("ok", true, "item", scheduleItemService.toMap(item)));
+    }
+
+    @PutMapping("/todos/{id}")
+    public Mono<Map<String, Object>> updateTodo(
+            Authentication auth,
+            @PathVariable Long id,
+            @Valid @RequestBody ScheduleItemRequest req
+    ) {
+        return authService.requireUser(auth.getName())
+                .flatMap(u -> scheduleItemService.update(u, id, req))
+                .map(item -> Map.of("ok", true, "item", scheduleItemService.toMap(item)));
+    }
+
+    @DeleteMapping("/todos/{id}")
+    public Mono<Map<String, Object>> deleteTodo(Authentication auth, @PathVariable Long id) {
+        return authService.requireUser(auth.getName())
+                .flatMap(u -> scheduleItemService.delete(u, id))
+                .thenReturn(Map.of("ok", true));
+    }
+
+    @GetMapping("/course-schedule")
+    public Mono<Map<String, Object>> getCourseSchedule(Authentication auth) {
+        return authService.requireUser(auth.getName())
+                .flatMap(u -> courseScheduleService.getForUser(u.getId()));
+    }
+
+    @PutMapping("/course-schedule")
+    public Mono<Map<String, Object>> putCourseSchedule(
+            Authentication auth,
+            @Valid @RequestBody CourseScheduleRequest req
+    ) {
+        return authService.requireUser(auth.getName())
+                .flatMap(u -> courseScheduleService.upsert(u, req))
+                .map(item -> Map.of("ok", true, "item", courseScheduleService.toMap(item)));
     }
 }

@@ -54,7 +54,7 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
             </button>
             <span v-else class="tree-twist-spacer"></span>
-            <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H9l2 2h8.5A1.5 1.5 0 0 1 21 9.5v8A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5v-10z"/></svg>
+            <svg class="nav-ico" viewBox="0 0 24 24" fill="currentColor"><path d="m9.17 6 2 2H20v10H4V6h5.17M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
             <span class="nav-label">{{ item.title }}</span>
             <button type="button" class="nav-rename" title="重命名" @pointerdown.stop @click.stop="rename(item)">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
@@ -81,7 +81,7 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
             </button>
             <span v-else class="tree-twist-spacer"></span>
-            <svg class="nav-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm7 1.5V9h4.5L14 4.5z"/></svg>
+            <svg class="nav-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M19 5v14H5V5h14m0-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/><path d="M14 17H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
             <span class="nav-label">{{ item.title }}</span>
             <button type="button" class="nav-rename" title="重命名" @pointerdown.stop @click.stop.prevent="rename(item)">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
@@ -102,9 +102,11 @@
         v-for="(h, i) in outline"
         :key="h.id"
         :class="'l' + h.level"
+        :title="h.text"
         href="#"
         @click.prevent="jump(i)"
-      >{{ h.text }}</a>
+        v-html="h.html != null ? h.html : escapeHtml(h.text || '')"
+      ></a>
       <div v-if="!outline.length" class="muted">无标题</div>
     </aside>
   </div>
@@ -117,7 +119,7 @@ import logo from '../../assets/zhiyuxue.jpg'
 import { api } from '../../api'
 import { promptDialog } from '../../dialog'
 import { useTreeDrag } from '../../treeDrag'
-import { filterCollapsed, parentIdSet, treeOrder } from '../../util'
+import { escapeHtml, filterCollapsed, parentIdSet, treeOrder } from '../../util'
 
 const route = useRoute()
 const router = useRouter()

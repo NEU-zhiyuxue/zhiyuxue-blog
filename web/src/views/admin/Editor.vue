@@ -105,7 +105,7 @@ import Superscript from '@tiptap/extension-superscript'
 import { api, getToken } from '../../api'
 import { buildOutline } from '../../util'
 import { YuqueCodeBlock } from '../../editor/codeBlock'
-import { MathBlock, MathInline } from '../../editor/math'
+import { MathBlock, MathInline, hasLatexDelimiters, clipboardToTiptapContent } from '../../editor/math'
 import { FileBlock } from '../../editor/fileBlock'
 import { DocVideo } from '../../editor/video'
 import { RichLink } from '../../editor/richLink'
@@ -244,12 +244,30 @@ async function load() {
     ],
     content: res.contentHtml || '',
     editorProps: {
+      handleKeyDown(_view, event) {
+        if (!(event.ctrlKey || event.metaKey) || event.altKey) return false
+        if (event.code !== 'KeyM') return false
+        event.preventDefault()
+        insertMath(!!event.shiftKey)
+        return true
+      },
       handlePaste(_view, event) {
         const files = [...(event.clipboardData?.files || [])]
-        if (!files.length) return false
-        event.preventDefault()
-        for (const file of files) pasteUpload(file)
-        return true
+        if (files.length) {
+          event.preventDefault()
+          for (const file of files) pasteUpload(file)
+          return true
+        }
+        const plain = event.clipboardData?.getData('text/plain') || ''
+        if (plain && hasLatexDelimiters(plain)) {
+          event.preventDefault()
+          const html = event.clipboardData?.getData('text/html') || ''
+          const from = editor.value.state.selection.from
+          editor.value.chain().focus().insertContent(clipboardToTiptapContent(plain, html)).run()
+          pruneEmptyParagraphsInRange(from, editor.value.state.selection.from)
+          return true
+        }
+        return false
       }
     },
     onUpdate() {
@@ -321,10 +339,36 @@ function bindChrome() {
 }
 
 async function insertMath(display) {
-  const latex = await promptDialog(display ? '公式' : '行内公式')
+  const latex = await promptDialog(display ? '公式' : '行内公式', '', { latin: true })
   if (latex == null) return
   const type = display ? 'mathBlock' : 'mathInline'
   editor.value.chain().focus().insertContent({ type, attrs: { latex } }).run()
+}
+
+/** 删掉粘贴范围内的空段落（含仅有硬换行），避免上下多出空行 */
+function pruneEmptyParagraphsInRange(from, to) {
+  const ed = editor.value
+  if (!ed) return
+  const start = Math.min(from, to)
+  const end = Math.max(from, to)
+  const removals = []
+  ed.state.doc.nodesBetween(start, end, (node, pos) => {
+    if (node.type.name !== 'paragraph') return
+    let empty = true
+    node.forEach(child => {
+      if (child.type.name === 'hardBreak') return
+      if (child.isText && !String(child.text || '').replace(/\u00a0/g, ' ').trim()) return
+      empty = false
+    })
+    if (empty) removals.push({ pos, size: node.nodeSize })
+  })
+  if (!removals.length) return
+  let { tr } = ed.state
+  for (let i = removals.length - 1; i >= 0; i--) {
+    const { pos, size } = removals[i]
+    tr = tr.delete(pos, pos + size)
+  }
+  ed.view.dispatch(tr)
 }
 
 function insertTable() {

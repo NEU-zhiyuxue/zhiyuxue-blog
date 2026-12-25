@@ -253,15 +253,29 @@ public class DocumentService {
     }
 
     public Mono<Map<String, Object>> search(String q, int page, int size) {
+        return search(q, page, size, false);
+    }
+
+    /**
+     * @param includePrivate when true (authenticated admin search), include private KB docs;
+     *                       when false, only public knowledge bases.
+     */
+    public Mono<Map<String, Object>> search(String q, int page, int size, boolean includePrivate) {
         if (q == null || q.isBlank()) {
             return Mono.just(Map.of("items", List.of(), "total", 0, "page", page, "size", size));
         }
         String query = q.trim();
         int offset = Math.max(0, page) * Math.max(1, size);
         int limit = Math.min(50, Math.max(1, size));
+        Mono<Long> countMono = includePrivate
+                ? docRepo.countSearchPublishedAll(query)
+                : docRepo.countSearchPublishedPublic(query);
+        Flux<Document> docsFlux = includePrivate
+                ? docRepo.searchPublishedAll(query, limit, offset)
+                : docRepo.searchPublishedPublic(query, limit, offset);
         return userRepo.findAll().next()
-                .flatMap(user -> docRepo.countSearchPublished(query)
-                        .flatMap(total -> docRepo.searchPublished(query, limit, offset)
+                .flatMap(user -> countMono
+                        .flatMap(total -> docsFlux
                                 .flatMap(doc -> kbRepo.findById(doc.getKbId()).map(kb -> {
                                     Map<String, Object> m = new HashMap<>();
                                     m.put("title", doc.getTitle());

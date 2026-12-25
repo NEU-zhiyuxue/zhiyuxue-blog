@@ -1,3 +1,5 @@
+import katex from 'katex'
+
 export function formatTime(v) {
   if (!v) return ''
   const d = new Date(v)
@@ -54,6 +56,98 @@ export function filterCollapsed(ordered, collapsed) {
   }
   return out
 }
+
+/** 大纲用：从标题节点抽出可读文本（避开 KaTeX MathML 重复注解） */
+function headingOutlineText(el) {
+  let out = ''
+  const walk = (node) => {
+    if (node.nodeType === Node.TEXT_NODE) {
+      out += node.nodeValue || ''
+      return
+    }
+    if (node.nodeType !== Node.ELEMENT_NODE) return
+    if (isMathEl(node)) {
+      const latex = node.getAttribute('data-latex') || ''
+      const visual = node.querySelector('.katex-html')
+      out += visual?.textContent || latexOutlineFallback(latex)
+      return
+    }
+    if (node.classList.contains('katex-mathml')) return
+    if (node.classList.contains('katex')) {
+      out += node.querySelector('.katex-html')?.textContent || ''
+      return
+    }
+    for (const child of node.childNodes) walk(child)
+  }
+  walk(el)
+  return out.replace(/\s+/g, ' ').trim()
+}
+
+function isMathEl(node) {
+  const type = node.getAttribute('data-type')
+  return type === 'mathInline' || type === 'mathBlock'
+    || node.classList.contains('math-inline')
+    || node.classList.contains('math-block')
+    || node.hasAttribute('data-latex')
+}
+
+function latexOutlineFallback(latex) {
+  try {
+    const html = katex.renderToString(latex, { throwOnError: false, displayMode: false })
+    const box = document.createElement('span')
+    box.innerHTML = html
+    return (box.querySelector('.katex-html')?.textContent || latex).replace(/\s+/g, '')
+  } catch {
+    return latex
+  }
+}
+
+/** 大纲用 HTML：标题内公式用 KaTeX 渲染，其它文本转义 */
+function headingOutlineHtml(el) {
+  let html = ''
+  const walk = (node) => {
+    if (node.nodeType === Node.TEXT_NODE) {
+      html += escapeHtml(node.nodeValue || '')
+      return
+    }
+    if (node.nodeType !== Node.ELEMENT_NODE) return
+    if (isMathEl(node)) {
+      const latex = node.getAttribute('data-latex') || ''
+      try {
+        html += katex.renderToString(latex, { throwOnError: false, displayMode: false })
+      } catch {
+        html += escapeHtml(latex)
+      }
+      return
+    }
+    if (node.classList.contains('katex-mathml')) return
+    if (node.classList.contains('katex')) {
+      const latex2 = node.closest('[data-latex]')?.getAttribute('data-latex')
+      if (latex2) {
+        try {
+          html += katex.renderToString(latex2, { throwOnError: false, displayMode: false })
+        } catch {
+          html += escapeHtml(node.querySelector('.katex-html')?.textContent || latex2)
+        }
+      } else {
+        html += escapeHtml(node.querySelector('.katex-html')?.textContent || '')
+      }
+      return
+    }
+    for (const child of node.childNodes) walk(child)
+  }
+  walk(el)
+  return html.replace(/^(?:\s|&nbsp;)+|(?:\s|&nbsp;)+$/g, '')
+}
+
+export function escapeHtml(s) {
+  return String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+}
+
 export function buildOutline(html) {
   if (!html) return []
   const div = document.createElement('div')
@@ -64,7 +158,8 @@ export function buildOutline(html) {
     el.id = id
     return {
       id,
-      text: el.textContent || '',
+      text: headingOutlineText(el),
+      html: headingOutlineHtml(el),
       level: Number(el.tagName.substring(1))
     }
   })

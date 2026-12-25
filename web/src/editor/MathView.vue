@@ -17,7 +17,7 @@ const latex = computed(() => props.node.attrs.latex || '')
 const html = computed(() => katex.renderToString(latex.value, { throwOnError: false, displayMode: display.value }))
 
 async function edit() {
-  const next = await promptDialog(display.value ? '公式' : '行内公式', latex.value)
+  const next = await promptDialog(display.value ? '公式' : '行内公式', latex.value, { latin: true })
   if (next == null) return
   props.updateAttributes({ latex: next })
 }

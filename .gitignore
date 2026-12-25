@@ -1,5 +1,7 @@
 data/
 uploads/
+logs/
+
 server/target/
 server/data/
 web/node_modules/

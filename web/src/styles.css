@@ -80,6 +80,10 @@ button, input, select, textarea { font: inherit; }
   background: #fff;
   color: var(--ink);
 }
+.input-latin {
+  ime-mode: disabled;
+  font-family: "Cascadia Code", "Consolas", "Segoe UI", monospace;
+}
 .input:focus { outline: none; border-color: var(--accent); }
 textarea.input {
   height: auto;
@@ -451,6 +455,101 @@ body.tree-dragging-body, body.tree-dragging-body * { cursor: grabbing; user-sele
   border: 1px solid var(--line);
   border-radius: 6px;
   padding: var(--s4);
+}
+.mail-frame.kb-work.no-outline {
+  display: block;
+  height: calc(100vh - 48px);
+  min-height: 0;
+  overflow: hidden;
+}
+.mail-frame .kb-work-main {
+  height: 100%;
+  background: var(--canvas);
+  overflow: auto;
+}
+.mail-main-pad { padding: var(--s5); }
+.mail-side-title {
+  height: 30px;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  font-size: 13px;
+  color: var(--muted);
+  background: var(--canvas);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.mail-nav-sep {
+  height: 1px;
+  margin: 6px 8px;
+  background: var(--line);
+}
+.mail-doc-row {
+  width: 100%;
+  border: none;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+}
+.mail-doc-row.unread .doc-row-title { font-weight: 700; }
+.mail-doc-row:not(.unread) .doc-row-title { font-weight: 500; color: var(--muted); }
+.mail-read { padding: 16px; }
+.mail-subject { margin: 0 0 12px; font-size: 18px; font-weight: 600; }
+.mail-read-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+}
+.mail-read-from { font-weight: 600; font-size: 14px; }
+.mail-body {
+  white-space: pre-wrap;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 12px 0 0;
+}
+.mail-html {
+  width: 100%;
+  min-height: 360px;
+  border: 1px solid var(--line);
+  background: #fff;
+  margin-top: 12px;
+}
+.mail-attach { margin: 12px 0 0; padding-left: 18px; }
+.mail-compose {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mail-compose-ops { display: flex; gap: 8px; margin-top: 12px; }
+.nav-badge {
+  margin-left: auto;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: #e11d48;
+  color: #fff;
+  font-size: 11px;
+  line-height: 18px;
+  text-align: center;
+  font-weight: 600;
+}
+.ip-watermark {
+  position: fixed;
+  right: 12px;
+  bottom: 10px;
+  z-index: 40;
+  pointer-events: none;
+  user-select: none;
+  color: #b8c0c7;
+  font-size: 11px;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+  text-align: right;
+  opacity: 0.85;
 }
 .page-head {
   display: flex;
@@ -1035,7 +1134,7 @@ body.tree-dragging-body, body.tree-dragging-body * { cursor: grabbing; user-sele
   color: #8b97a8;
 }
 .link-card-ico:empty {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238b97a8' stroke-width='1.6'%3E%3Cpath d='M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z'/%3E%3Cpath d='M14 3v6h6'/%3E%3Cpath d='M8 13h8M8 17h5' stroke='%231a73a8'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%231a73a8'%3E%3Cpath d='M19 5v14H5V5h14m0-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z'/%3E%3Cpath d='M14 17H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: center;
   background-size: 18px;
@@ -1303,6 +1402,12 @@ body.tree-dragging-body, body.tree-dragging-body * { cursor: grabbing; user-sele
   line-height: 1.4;
   overflow-wrap: anywhere;
   word-break: break-word;
+}
+.outline a .katex {
+  font-size: 0.95em;
+}
+.outline a .katex-mathml {
+  display: none !important;
 }
 .outline a:hover { color: var(--accent); }
 .outline .l2 { padding-left: 10px; }

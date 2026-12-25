@@ -48,10 +48,22 @@ public class TechBlogApplication {
                     case "BLOG_JDBC_URL" -> "spring.datasource.url";
                     case "BLOG_DB_USER" -> "spring.r2dbc.username";
                     case "BLOG_DB_PASSWORD" -> "spring.r2dbc.password";
+                    case "BLOG_MAIL_USER" -> "blog.mail-user";
+                    case "BLOG_MAIL_PASSWORD" -> "blog.mail-password";
+                    case "BLOG_MAIL_IMAP_HOST" -> "blog.mail-imap-host";
+                    case "BLOG_MAIL_IMAP_PORT" -> "blog.mail-imap-port";
+                    case "BLOG_MAIL_SMTP_HOST" -> "blog.mail-smtp-host";
+                    case "BLOG_MAIL_SMTP_PORT" -> "blog.mail-smtp-port";
+                    case "BLOG_LOG_KEY" -> "blog.log-api-key";
+                    case "BLOG_LOG_DIR" -> "blog.log-dir";
                     default -> null;
                 };
                 if (springKey != null) {
                     System.setProperty(springKey, value);
+                }
+                if ("BLOG_LOG_DIR".equals(key) && !value.isBlank()) {
+                    String dir = value.endsWith("/") || value.endsWith("\\") ? value.substring(0, value.length() - 1) : value;
+                    System.setProperty("logging.file.name", dir + "/app.log");
                 }
             }
         } catch (IOException e) {

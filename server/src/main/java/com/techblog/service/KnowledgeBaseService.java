@@ -183,4 +183,35 @@ public class KnowledgeBaseService {
                     return m;
                 })).collectList();
     }
+
+    /** Aggregate KB counts for the admin “我” page (docs + plain-text chars). */
+    public Mono<Map<String, Object>> adminStats() {
+        return listAllAdmin()
+                .concatMap(kb -> Mono.zip(
+                                docRepo.countActiveDocsByKb(kb.getId()).defaultIfEmpty(0L),
+                                docRepo.sumActiveCharsByKb(kb.getId()).defaultIfEmpty(0L)
+                        )
+                        .map(tuple -> {
+                            Map<String, Object> row = new HashMap<>();
+                            row.put("id", kb.getId());
+                            row.put("kbSlug", kb.getKbSlug());
+                            row.put("title", kb.getTitle());
+                            row.put("visibility", kb.getVisibility());
+                            row.put("docCount", tuple.getT1().intValue());
+                            row.put("charCount", tuple.getT2());
+                            return row;
+                        }))
+                .collectList()
+                .map(items -> {
+                    int kbCount = items.size();
+                    int docCount = items.stream().mapToInt(m -> ((Number) m.get("docCount")).intValue()).sum();
+                    long charCount = items.stream().mapToLong(m -> ((Number) m.get("charCount")).longValue()).sum();
+                    Map<String, Object> result = new HashMap<>();
+                    result.put("knowledgeBaseCount", kbCount);
+                    result.put("documentCount", docCount);
+                    result.put("charCount", charCount);
+                    result.put("items", items);
+                    return result;
+                });
+    }
 }

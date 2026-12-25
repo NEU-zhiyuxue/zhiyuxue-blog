@@ -18,7 +18,7 @@
           @pointerdown="onPointerDown(kb, 'public', $event)"
         >
           <div class="kb-card-hd">
-            <svg class="book-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 6.2c-1.7-1.1-3.8-1.6-6.5-1.4v13.2c2.7-.2 4.8.3 6.5 1.4 1.7-1.1 3.8-1.6 6.5-1.4V4.8c-2.7-.2-4.8.3-6.5 1.4z"/><path d="M12 6.2v13.2"/></svg>
+            <svg class="book-ico" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z"/><path d="M17.5 10.5c.88 0 1.73.09 2.5.26V9.24c-.79-.15-1.64-.24-2.5-.24-1.7 0-3.24.29-4.5.83v1.66c1.13-.64 2.7-.99 4.5-.99zM13 12.49v1.66c1.13-.64 2.7-.99 4.5-.99.88 0 1.73.09 2.5.26V11.9c-.79-.15-1.64-.24-2.5-.24-1.7 0-3.24.3-4.5.83zm4.5 1.84c-1.7 0-3.24.29-4.5.83v1.66c1.13-.64 2.7-.99 4.5-.99.88 0 1.73.09 2.5.26v-1.52c-.79-.16-1.64-.24-2.5-.24z"/></svg>
             <span class="kb-card-title">{{ kb.title }}</span>
             <span class="kb-card-ops" @click.stop @pointerdown.stop>
               <button class="btn link" type="button" @click="edit(kb)">编辑</button>
@@ -35,7 +35,7 @@
     </div>
 
     <div class="kb-section">
-      <div class="kb-section-title">私有</div>
+      <div class="kb-section-title">私密</div>
       <div class="kb-grid" ref="privateEl">
         <article
           v-for="kb in privateItems"
@@ -46,9 +46,8 @@
           @pointerdown="onPointerDown(kb, 'private', $event)"
         >
           <div class="kb-card-hd">
-            <svg class="book-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 6.2c-1.7-1.1-3.8-1.6-6.5-1.4v13.2c2.7-.2 4.8.3 6.5 1.4 1.7-1.1 3.8-1.6 6.5-1.4V4.8c-2.7-.2-4.8.3-6.5 1.4z"/><path d="M12 6.2v13.2"/></svg>
+            <svg class="book-ico" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM9 6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9V6zm9 14H6V10h12v10zm-6-3c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"/></svg>
             <span class="kb-card-title">{{ kb.title }}</span>
-            <svg class="lock-ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
             <span class="kb-card-ops" @click.stop @pointerdown.stop>
               <button class="btn link" type="button" @click="edit(kb)">编辑</button>
               <button class="btn link danger-text" type="button" @click="remove(kb)">删除</button>
@@ -60,10 +59,10 @@
           </div>
         </article>
       </div>
-      <p v-if="!privateItems.length" class="muted">暂无私有知识库</p>
+      <p v-if="!privateItems.length" class="muted">暂无私密知识库</p>
     </div>
 
-    <div v-if="showCreate || editing" class="modal-mask" @click.self="close">
+    <div v-if="showCreate || editing" class="modal-mask">
       <div class="modal">
         <div class="modal-hd">{{ editing ? '编辑知识库' : '新建知识库' }}</div>
         <div class="modal-bd">
@@ -72,7 +71,7 @@
           <label class="field">可见性
             <select class="input" v-model="form.visibility">
               <option value="public">公开</option>
-              <option value="private">私有</option>
+              <option value="private">私密</option>
             </select>
           </label>
           <p v-if="formError" class="error">{{ formError }}</p>

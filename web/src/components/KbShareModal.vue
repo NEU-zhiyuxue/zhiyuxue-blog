@@ -1,9 +1,9 @@
 <template>
-  <div v-if="open" class="modal-mask" @click.self="close" @keydown.esc="close">
+  <div v-if="open" class="modal-mask" @keydown.esc="close">
     <div class="modal share-modal" role="dialog">
       <div class="modal-hd">分享知识库</div>
       <div class="modal-bd">
-        <p class="muted" style="margin:0;font-size:13px">创建私密链接后，访客可通过该链接访问本知识库（含私有库）。链接失效或删除后专享访问立即失效。</p>
+        <p class="muted" style="margin:0;font-size:13px">创建私密链接后，访客可通过该链接访问本知识库（含私密库）。链接失效或删除后专享访问立即失效。</p>
         <label class="share-field">
           <span>有效时长</span>
           <select class="tool-select share-select" v-model="duration">

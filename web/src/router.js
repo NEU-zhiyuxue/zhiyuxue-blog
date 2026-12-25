@@ -6,6 +6,7 @@ import VisitorFrame from './views/VisitorFrame.vue'
 import KbView from './views/KbView.vue'
 import DocView from './views/DocView.vue'
 import SearchView from './views/SearchView.vue'
+import FocusView from './views/FocusView.vue'
 import AdminLogin from './views/admin/Login.vue'
 import AdminLayout from './views/admin/Layout.vue'
 import AdminKbList from './views/admin/KbList.vue'
@@ -15,6 +16,8 @@ import AdminPreview from './views/admin/Preview.vue'
 import AdminEditor from './views/admin/Editor.vue'
 import AdminRecycle from './views/admin/Recycle.vue'
 import AdminComments from './views/admin/Comments.vue'
+import AdminMail from './views/admin/Mail.vue'
+import AdminFocus from './views/admin/Focus.vue'
 import ShareFrame from './views/ShareFrame.vue'
 
 const router = createRouter({
@@ -22,6 +25,7 @@ const router = createRouter({
   routes: [
     { path: '/', name: 'home', component: HomeView },
     { path: '/search', name: 'search', component: SearchView },
+    { path: '/focus', name: 'focus', component: FocusView },
     { path: '/admin/login', name: 'admin-login', component: AdminLogin },
     {
       path: '/admin',
@@ -36,7 +40,9 @@ const router = createRouter({
           { path: 'documents/:id', name: 'admin-read', component: AdminPreview }
         ] },
         { path: 'recycle', name: 'admin-recycle', component: AdminRecycle },
-        { path: 'comments', name: 'admin-comments', component: AdminComments }
+        { path: 'comments', name: 'admin-comments', component: AdminComments },
+        { path: 'mail', name: 'admin-mail', component: AdminMail },
+        { path: 'focus', name: 'admin-focus', component: AdminFocus }
       ]
     },
     {

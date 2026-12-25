@@ -9,5 +9,13 @@ public record BlogProperties(
         String adminUsername,
         String adminPassword,
         String uploadDir,
-        String corsOrigins
+        String corsOrigins,
+        String mailUser,
+        String mailPassword,
+        String mailImapHost,
+        int mailImapPort,
+        String mailSmtpHost,
+        int mailSmtpPort,
+        String logApiKey,
+        String logDir
 ) {}

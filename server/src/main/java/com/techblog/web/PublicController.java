@@ -1,7 +1,11 @@
 package com.techblog.web;
 
+import com.techblog.config.BlogProperties;
+import com.techblog.repo.SiteUserRepository;
 import com.techblog.service.CommentService;
 import com.techblog.service.DocumentService;
+import com.techblog.service.FocusSessionService;
+import com.techblog.service.GeoService;
 import com.techblog.service.KbShareService;
 import com.techblog.service.KnowledgeBaseService;
 import com.techblog.web.dto.CommentRequest;
@@ -15,6 +19,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import reactor.core.publisher.Mono;
 
+import java.util.List;
 import java.util.Map;
 
 @RestController
@@ -24,22 +29,52 @@ public class PublicController {
     private final KnowledgeBaseService kbService;
     private final CommentService commentService;
     private final KbShareService shareService;
+    private final GeoService geoService;
+    private final FocusSessionService focusSessionService;
+    private final SiteUserRepository userRepo;
+    private final BlogProperties props;
 
     public PublicController(
             DocumentService documentService,
             KnowledgeBaseService kbService,
             CommentService commentService,
-            KbShareService shareService
+            KbShareService shareService,
+            GeoService geoService,
+            FocusSessionService focusSessionService,
+            SiteUserRepository userRepo,
+            BlogProperties props
     ) {
         this.documentService = documentService;
         this.kbService = kbService;
         this.commentService = commentService;
         this.shareService = shareService;
+        this.geoService = geoService;
+        this.focusSessionService = focusSessionService;
+        this.userRepo = userRepo;
+        this.props = props;
     }
 
     @GetMapping("/home")
     public Mono<Map<String, Object>> home() {
         return documentService.home();
+    }
+
+    @GetMapping("/geo")
+    public Mono<Map<String, Object>> geo(@RequestParam String ip) {
+        return geoService.lookup(ip);
+    }
+
+    @GetMapping("/focus-sessions")
+    public Mono<Map<String, Object>> focusSessions() {
+        return userRepo.findByUsername(props.adminUsername())
+                .flatMap(u -> focusSessionService.listForUser(u.getId()))
+                .defaultIfEmpty(Map.of(
+                        "items", List.of(),
+                        "totalCount", 0,
+                        "totalSec", 0,
+                        "todayCount", 0,
+                        "todaySec", 0
+                ));
     }
 
     @GetMapping("/search")
