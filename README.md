@@ -1,16 +1,18 @@
 # 志于学
 
-线上站点在 [zhangjingliang.com](https://zhangjingliang.com)。
+网页在 [zhangjingliang.com](https://zhangjingliang.com)。
 
-这是我自己在用的知识库博客。外面的人可以翻公开文章、搜内容、留评论；登录之后才进后台写稿、改目录、看评论和邮件。文章地址用的是随机短 ID，改标题不会把链接改掉。
+打开先看到知识库。公开的文章不用登录就能读，也能搜、能评论。专注那一页放的是我自己的学习时长。写稿、改目录、回评论、收站点邮件，都要进后台；删掉的文章先在回收站。
 
-Android 客户端不放在这个仓库里，单独在 [NEU-zhiyuxue/zhiyuxue-android](https://github.com/NEU-zhiyuxue/zhiyuxue-android)。这个仓库自己的地址是 [NEU-zhiyuxue/zhiyuxue-blog](https://github.com/NEU-zhiyuxue/zhiyuxue-blog)。
+读文章时可以开演示，用放大镜和彩笔在页面上画。标题改了也不要紧，文章地址是短 ID，旧链接还能打开。
 
-## 怎么跑
+手机客户端不在这个仓库，在 [NEU-zhiyuxue/zhiyuxue-android](https://github.com/NEU-zhiyuxue/zhiyuxue-android)。网页这边的仓库是 [NEU-zhiyuxue/zhiyuxue-blog](https://github.com/NEU-zhiyuxue/zhiyuxue-blog)。
 
-我这边是在 Windows 上开发的，需要 JDK 21、Maven，前端再加 Node.js。
+[English](./README.en.md)
 
-后端：
+## 本地怎么跑
+
+我是在 Windows 上做的。后端要 JDK 21 和 Maven，改前端再装 Node.js。
 
 ```powershell
 cd server
@@ -18,9 +20,9 @@ mvn -DskipTests package
 java -jar target\tech-blog-server-1.0.0.jar
 ```
 
-起来之后打开 `http://127.0.0.1:8090/`。
+起来以后打开 `http://127.0.0.1:8090/`。
 
-前端如果要边改边看：
+只改页面的话：
 
 ```powershell
 cd web
@@ -28,15 +30,11 @@ npm install
 npm run dev
 ```
 
-开发页在 `http://127.0.0.1:5178/`，接口会转到 8090。
+开发页在 `http://127.0.0.1:5178/`，接口转到 8090。
 
-本地账号写在 `deploy/.env.example`。真要部署，先改密码和 `BLOG_JWT_SECRET`，真实的 `.env` 不要提交。
+账号默认值在 `deploy/.env.example`。自己部署之前，把密码和 `BLOG_JWT_SECRET` 换掉。真的 `.env` 不要提交。
 
-## 目录
-
-- `server/`：接口，也负责把打包后的页面一起端出去
-- `web/`：前台和后台页面
-- `deploy/`：打包脚本。Windows 下可以跑 `powershell -File deploy\pack.ps1`，结果在 `deploy\dist\`
+后端在 `server/`，页面在 `web/`，打包脚本在 `deploy/`。Windows 下可以跑 `powershell -File deploy\pack.ps1`，结果在 `deploy\dist\`。
 
 ## 协议
 
