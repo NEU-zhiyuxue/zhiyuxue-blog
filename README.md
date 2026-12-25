@@ -2,6 +2,8 @@
 
 语雀风格知识库博客：游客浏览 + 作者后台。医疗蓝白配色。文章 URL 使用随机短 ID（非标题转拼音）。
 
+Android 客户端在单独仓库：[NEU-zhiyuxue/zhiyuxue-android](https://github.com/NEU-zhiyuxue/zhiyuxue-android)。
+
 ## 结构
 
 - `server/` — Spring Boot 3.3 / Java 21 / WebFlux / R2DBC

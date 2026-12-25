@@ -2,6 +2,8 @@
 
 A Yuque-inspired personal knowledge-base blog: public visitor site + author admin, medical blue & white theme.
 
+The Android client is in a separate repository: [NEU-zhiyuxue/zhiyuxue-android](https://github.com/NEU-zhiyuxue/zhiyuxue-android).
+
 English | [中文](./README.md)
 
 ## Features
