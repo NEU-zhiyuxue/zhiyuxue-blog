@@ -30,9 +30,33 @@ Android 客户端不在本仓库，见 [NEU-zhiyuxue/zhiyuxue-android](https://g
 
 ![专注统计](./docs/images/focus.png)
 
+### 登录后的文档
+
+![登录后的文档](./docs/images/author-article.png)
+
+### 后台阅读
+
+![后台阅读](./docs/images/author-preview.png)
+
+### 文档编辑
+
+![文档编辑](./docs/images/author-editor.png)
+
+### 后台目录
+
+![后台目录](./docs/images/author-docs.png)
+
+### 写邮件
+
+![写邮件](./docs/images/author-mail.png)
+
+### 评论审核
+
+![评论审核](./docs/images/author-comments.png)
+
 ## 演示
 
-中文介绍视频：[docs/zhiyuxue-intro.mp4](./docs/zhiyuxue-intro.mp4)
+中文介绍视频按线上页面浏览录制：[docs/zhiyuxue-intro.mp4](./docs/zhiyuxue-intro.mp4)
 
 ## 功能
 

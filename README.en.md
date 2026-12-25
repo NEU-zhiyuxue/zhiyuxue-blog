@@ -30,9 +30,33 @@ The screenshots below are taken from the live site.
 
 ![Focus stats](./docs/images/focus.png)
 
+### Signed-in document
+
+![Signed-in document](./docs/images/author-article.png)
+
+### Admin reading view
+
+![Admin reading view](./docs/images/author-preview.png)
+
+### Document editor
+
+![Document editor](./docs/images/author-editor.png)
+
+### Admin document list
+
+![Admin document list](./docs/images/author-docs.png)
+
+### Compose mail
+
+![Compose mail](./docs/images/author-mail.png)
+
+### Comment moderation
+
+![Comment moderation](./docs/images/author-comments.png)
+
 ## Demo
 
-Chinese introduction video: [docs/zhiyuxue-intro.mp4](./docs/zhiyuxue-intro.mp4)
+The Chinese introduction video is a walkthrough of the live pages: [docs/zhiyuxue-intro.mp4](./docs/zhiyuxue-intro.mp4)
 
 ## Features
 
